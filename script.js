@@ -44,15 +44,22 @@ music.addEventListener("timeupdate", () => {
 });
 
 function toggleMusic() {
+    if (music.readyState === 0) {
+        music.load();
+    }
+
     if (music.paused) {
-        music.play()
-            .then(() => {
-                btn.textContent = "⏸ Pause";
-            })
-            .catch(err => {
-                console.error(err);
-                alert("Please tap Play again.");
-            });
+        current = 0;
+        box.innerHTML = "";
+
+        music.currentTime = 0;
+
+        music.play().then(() => {
+            btn.textContent = "⏸ Pause";
+        }).catch(err => {
+            console.error(err.name, err.message);
+            alert(err.name + ": " + err.message);
+        });
     } else {
         music.pause();
         btn.textContent = "▶️ Play";
