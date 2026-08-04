@@ -66,11 +66,7 @@ async function toggleMusic() {
         btn.textContent = "▶️ Play";
     }
 }
-function startExperience(){
 
-    music.play();
-
-}
 window.addEventListener("load", () => {
     const name = localStorage.getItem("visitorName");
 
