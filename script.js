@@ -43,23 +43,24 @@ music.addEventListener("timeupdate", () => {
     }
 });
 
-function toggleMusic() {
-    if (music.readyState === 0) {
-        music.load();
-    }
+let isStarting = false;
+
+async function toggleMusic() {
+    if (isStarting) return;
 
     if (music.paused) {
-        current = 0;
-        box.innerHTML = "";
+        try {
+            isStarting = true;
 
-        music.currentTime = 0;
+            await music.play();
 
-        music.play().then(() => {
             btn.textContent = "⏸ Pause";
-        }).catch(err => {
-            console.error(err.name, err.message);
+        } catch (err) {
+            console.error(err);
             alert(err.name + ": " + err.message);
-        });
+        } finally {
+            isStarting = false;
+        }
     } else {
         music.pause();
         btn.textContent = "▶️ Play";
