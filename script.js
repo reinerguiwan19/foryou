@@ -47,15 +47,15 @@ function toggleMusic() {
     if (music.paused) {
         music.play()
             .then(() => {
-                btn.innerHTML = "⏸ Pause";
+                btn.textContent = "⏸ Pause";
             })
             .catch(err => {
-                console.log(err);
-                alert("Browser blocked autoplay. Tap Play again.");
+                console.error(err);
+                alert("Please tap Play again.");
             });
     } else {
         music.pause();
-        btn.innerHTML = "▶️ Play";
+        btn.textContent = "▶️ Play";
     }
 }
 function startExperience(){
